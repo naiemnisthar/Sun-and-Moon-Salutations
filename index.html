@@ -1,5 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sun and Moon Salutations</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
@@ -64,7 +67,11 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 
 /* ---------- Home ---------- */
 #home{display:flex; flex-direction:column; gap:28px; padding-top:12px}
-.brand{font-family:var(--display); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--muted)}
+.brand{font-family:var(--display); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--muted);
+  display:flex; align-items:center; gap:.6em; --logo-sun:var(--sun-deep); --logo-moon:var(--moon-deep)}
+.brand .logo{width:1.9em; height:auto; flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{--logo-sun:var(--sun); --logo-moon:var(--moon)}}
+:root[data-theme="dark"] .brand{--logo-sun:var(--sun); --logo-moon:var(--moon)}
 #home h1{font-size:clamp(2rem,9vw,2.75rem); font-weight:600}
 .lede{color:var(--muted); max-width:34ch}
 .tris{display:flex; justify-content:center; padding-block:8px}
@@ -198,7 +205,7 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 <div class="app">
 
   <section id="home" aria-labelledby="home-h">
-    <p class="brand">Surya &middot; Chandra</p>
+    <p class="brand"><svg class="logo" viewBox="96 104 320 304" aria-hidden="true"><path d="M244 112 A144 144 0 0 0 244 400 Z" fill="var(--logo-sun)"/><path d="M268 112 A144 144 0 0 1 268 400 A64 144 0 0 0 268 112 Z" fill="var(--logo-moon)"/></svg>Surya &middot; Chandra</p>
     <h1 id="home-h">Greet the sun. Settle with the moon.</h1>
     <p class="lede">Pick a salutation. A voice talks you through each pose over quiet music, one breath at a time.</p>
 
