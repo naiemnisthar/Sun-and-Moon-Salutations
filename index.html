@@ -338,6 +338,13 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 </div>
 
 <script>
+// Block pinch and multi-finger zoom (iOS Safari ignores viewport zoom limits).
+["gesturestart","gesturechange","gestureend"].forEach(function(t){
+  document.addEventListener(t, function(e){ e.preventDefault(); }, {passive:false});
+});
+document.addEventListener("touchmove", function(e){
+  if(e.touches.length > 1) e.preventDefault();
+}, {passive:false});
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
