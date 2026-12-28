@@ -66,14 +66,14 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 }
 
 /* ---------- Home ---------- */
-#home{display:flex; flex-direction:column; gap:28px; padding-top:12px}
+#home{display:flex; flex-direction:column; gap:28px; padding-top:12px; text-align:center}
+#home .brand{justify-content:center}
 .brand{font-family:var(--display); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--muted);
   display:flex; align-items:center; gap:.6em; --logo-sun:var(--sun-deep); --logo-moon:var(--moon-deep)}
 .brand .logo{width:1.9em; height:auto; flex:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{--logo-sun:var(--sun); --logo-moon:var(--moon)}}
 :root[data-theme="dark"] .brand{--logo-sun:var(--sun); --logo-moon:var(--moon)}
 #home h1{font-size:clamp(2rem,9vw,2.75rem); font-weight:600}
-.lede{color:var(--muted); max-width:34ch}
 .tris{display:flex; justify-content:center; padding-block:8px}
 .tri{width:56%; max-width:17rem; pointer-events:none; transition:transform .25s ease}
 .tri + .tri{margin-left:-12%}
@@ -87,12 +87,11 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 .tri .ink{stroke:var(--on-neon); fill:none; stroke-width:5; stroke-linecap:round}
 .tri .inkfill{fill:var(--on-neon)}
 .tri-sun{--tri:var(--sun)} .tri-moon{--tri:var(--moon)}
-.pair{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-.pair > div{min-width:0; padding:18px 18px 20px; border-radius:26px}
-.pair h2{font-size:1.1rem; font-weight:600}
-.pair p{font-size:.9rem; color:var(--muted); margin-top:4px}
-.note{font-size:.9rem; color:var(--muted); text-align:center}
-@media (max-width:22rem){.pair{grid-template-columns:1fr}}
+.whens{display:flex; justify-content:center; gap:32%; margin-top:-16px; font-weight:700; color:var(--muted)}
+.streak{align-self:center; min-height:44px; padding:8px 18px; font-weight:700; border-radius:22px}
+.streak .chev{display:inline-block; transition:transform .2s ease}
+.streak[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.cal[hidden]{display:none}
 
 /* ---------- Practice calendar ---------- */
 .cal{padding:22px 18px 20px; display:flex; flex-direction:column; gap:14px}
@@ -137,14 +136,18 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 .stage{padding:28px 22px 24px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center}
 .figwrap{width:100%; border-radius:24px; background:var(--well); padding:6px;
   box-shadow:inset 4px 4px 9px var(--in-dark), inset -3px -3px 7px var(--in-light)}
-#fig{display:block; width:100%; height:auto; max-height:17rem}
-#fig polyline{fill:none; stroke-linecap:round; stroke-linejoin:round}
-#fig .fo{stroke:var(--on-neon); stroke-width:15}
-#fig circle.fo{fill:var(--on-neon); stroke:none}
-#fig .fn{stroke:var(--accent); stroke-width:10}
-#fig .ff{stroke:color-mix(in srgb,var(--accent-deep) 68%,var(--on-neon)); stroke-width:10}
-#fig circle.fn{fill:var(--accent); stroke:none}
-#fig .mat{fill:color-mix(in srgb,var(--fg) 20%,transparent)}
+#fig{display:block; width:100%; height:auto; max-height:19rem; cursor:pointer;
+  --skin:#c68a62; --skin-far:#a9704c; --hair:#33231c; --pants:#2c6650; --pants-far:#214d3d; --edge:#2a1c14}
+#fig .edge{fill:none; stroke:var(--edge); stroke-width:1.5; stroke-linejoin:round; opacity:.55}
+#fig .skin .fill{fill:var(--skin)} #fig .skin.F .fill{fill:var(--skin-far)}
+#fig .pants .fill{fill:var(--pants)} #fig .pants.F .fill{fill:var(--pants-far)}
+#fig .top .fill{fill:var(--accent-deep)}
+#fig.front .skin.F .fill{fill:var(--skin)} #fig.front .pants.F .fill{fill:var(--pants)}
+#fig .hips .edge{display:none}
+#fig .face{fill:var(--skin)} #fig .hairfill{fill:var(--hair)}
+#fig .line{fill:none; stroke:var(--edge); stroke-width:.8; stroke-linecap:round}
+#fig .mat{fill:color-mix(in srgb,var(--accent-deep) 45%,var(--well))}
+#fig .shadow{fill:#000; opacity:.14}
 .orbwrap{height:124px; display:grid; place-items:center}
 .orb{
   width:96px; height:96px; border-radius:50%; display:grid; place-items:center;
@@ -205,10 +208,8 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
 <div class="app">
 
   <section id="home" aria-labelledby="home-h">
-    <p class="brand"><svg class="logo" viewBox="96 104 320 304" aria-hidden="true"><path d="M244 112 A144 144 0 0 0 244 400 Z" fill="var(--logo-sun)"/><path d="M268 112 A144 144 0 0 1 268 400 A64 144 0 0 0 268 112 Z" fill="var(--logo-moon)"/></svg>Surya &middot; Chandra</p>
-    <h1 id="home-h">Greet the sun. Settle with the moon.</h1>
-    <p class="lede">Pick a salutation. A voice talks you through each pose over quiet music, one breath at a time.</p>
-
+    <p class="brand"><svg class="logo" viewBox="96 104 320 304" aria-hidden="true"><path d="M244 112 A144 144 0 0 0 244 400 Z" fill="var(--logo-sun)"/><path d="M268 112 A144 144 0 0 1 268 400 A64 144 0 0 0 268 112 Z" fill="var(--logo-moon)"/></svg>Sun &amp; Moon</p>
+    <h1 id="home-h">Choose your flow</h1>
     <div class="tris">
       <button class="tri tri-sun" id="go-sun" type="button" aria-label="Start Sun Salutation, Surya Namaskar">
         <svg viewBox="0 0 200 190" aria-hidden="true">
@@ -255,19 +256,10 @@ button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; p
       </button>
     </div>
 
-    <div class="pair">
-      <div class="clay">
-        <h2>Surya Namaskar</h2>
-        <p>12 steps on each side. Warming and energising, best in the morning.</p>
-      </div>
-      <div class="clay">
-        <h2>Chandra Namaskar</h2>
-        <p>17 poses in one slow arc. Cooling and calming, best in the evening.</p>
-      </div>
-    </div>
-    <p class="note">Sound starts only when you press Begin, and you can switch it off at any time.</p>
+    <div class="whens" aria-hidden="true"><span>Morning</span><span>Evening</span></div>
+    <button class="streak" type="button" id="streak" aria-expanded="false" aria-controls="cal"><span id="streak-tx">Practice calendar</span> <span class="chev">&rsaquo;</span></button>
 
-    <div class="cal clay" id="cal" data-cal="sun">
+    <div class="cal clay" id="cal" data-cal="sun" hidden>
       <div class="cal-top">
         <h2>Practice calendar</h2>
         <div class="seg" role="group" aria-label="Which salutation to show">
@@ -349,34 +341,94 @@ document.addEventListener("touchmove", function(e){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ---------- Pose figures ---------- */
-  /* Joint order: head, neck, hip, elbowA, handA, elbowB, handB, kneeA, footA, kneeB, footB */
-  function side(h,n,p,e,hd,ka,fa,kb,fb){ return [h,n,p,e,hd,e,hd,ka,fa,kb||ka,fb||fa]; }
-  function mirror(q){ var m=q.map(function(a){return [200-a[0],a[1]];}); return [m[0],m[1],m[2],m[5],m[6],m[3],m[4],m[9],m[10],m[7],m[8]]; }
-  function swapLegs(q){ return [q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[9],q[10],q[7],q[8]]; }
+  /* ---------- Pose figures ----------
+     A small jointed body. Each pose is built with fixed limb lengths, so arms and legs
+     never stretch or shrink while moving. N = near / screen-right limb, F = far / screen-left.
+     front: 0 = seen from the side, 1 = facing you. dir: which way a side view faces. */
+  var UPPER = 19, FORE = 20, THIGH = 27, SHIN = 26, FLOOR = 133;
+  function add(a,b){ return [a[0]+b[0], a[1]+b[1]]; }
+  function sub(a,b){ return [a[0]-b[0], a[1]-b[1]]; }
+  function mul(a,k){ return [a[0]*k, a[1]*k]; }
+  function len(a){ return Math.sqrt(a[0]*a[0] + a[1]*a[1]); }
+  function unit(a){ var l = len(a) || 1; return [a[0]/l, a[1]/l]; }
+  function mix(a,b,t){ return a + (b - a) * t; }
+  function mixP(a,b,t){ return [mix(a[0],b[0],t), mix(a[1],b[1],t)]; }
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  /* Two-bone joint (elbow or knee): bends to whichever side "toward" points. */
+  function joint(root, target, l1, l2, toward){
+    var v = sub(target, root), d = Math.max(Math.abs(l1-l2) + .01, Math.min(l1 + l2 - .01, len(v))), u = unit(v);
+    var a = (l1*l1 - l2*l2 + d*d) / (2*d), h = Math.sqrt(Math.max(0, l1*l1 - a*a));
+    var m = add(root, mul(u, a)), p = [-u[1]*h, u[0]*h];
+    if(p[0]*toward[0] + p[1]*toward[1] < 0) p = mul(p, -1);
+    return [add(m, p), add(root, mul(u, d))];
+  }
+  /* Shoulder and hip sockets, which spread apart as the body turns to face you. */
+  function sockets(q){
+    var t = unit(sub(q.chest, q.hip)), p = [-t[1], t[0]];
+    var s = mix(1.2, 9, q.front), h = mix(.8, 5, q.front), top = sub(q.chest, mul(t, 2.5));
+    return {sN:add(top, mul(p, s)), sF:sub(top, mul(p, s)), hN:add(q.hip, mul(p, h)), hF:sub(q.hip, mul(p, h))};
+  }
+  /* A limb is either [elbow, hand] given outright, or {to: hand, toward: bend side}. */
+  function limb(root, spec, l1, l2){ return spec.to ? joint(root, spec.to, l1, l2, spec.toward) : spec; }
+  function body(o){
+    var q = {hip:o.hip, chest:o.chest, head:o.head, bend:o.bend || 0, front:o.front || 0, dir:o.dir || 1};
+    var k = sockets(q), r;
+    r = limb(k.sN, o.armN, UPPER, FORE); q.eN = r[0]; q.wN = r[1];
+    r = limb(k.sF, o.armF || o.armN, UPPER, FORE); q.eF = r[0]; q.wF = r[1];
+    r = limb(k.hN, o.legN, THIGH, SHIN); q.kN = r[0]; q.aN = r[1];
+    r = limb(k.hF, o.legF || o.legN, THIGH, SHIN); q.kF = r[0]; q.aF = r[1];
+    function toe(a, s, given){
+      if(given) return add(a, given);
+      return q.front > .5 ? add(a, [s*5, 2.5]) : add(a, [q.dir*8, 2.5]);
+    }
+    q.tN = toe(q.aN, 1, o.toeN); q.tF = toe(q.aF, -1, o.toeF || o.toeN);
+    return q;
+  }
+  function mirror(q){
+    var m = {front:q.front, dir:-q.dir, bend:-q.bend};
+    ["hip","chest","head"].forEach(function(k){ m[k] = [200 - q[k][0], q[k][1]]; });
+    ["e","w","k","a","t"].forEach(function(k){
+      m[k+"N"] = [200 - q[k+"F"][0], q[k+"F"][1]]; m[k+"F"] = [200 - q[k+"N"][0], q[k+"N"][1]];
+    });
+    return m;
+  }
+  function T(to, x, y){ return {to:to, toward:[x, y]}; }
+
+  var TUCK = [-1, 6];
   var P = {
-    stand:   side([100,27],[100,40],[100,78],[101,62],[102,85],[100,104],[100,130]),
-    prayer:  side([100,27],[100,40],[100,78],[104,60],[112,52],[100,104],[100,130]),
-    raised:  side([90,30],[95,42],[102,78],[88,20],[81,-2],[101,104],[100,130]),
-    fold:    side([117,117],[110,108],[88,78],[121,117],[129,129],[95,104],[100,130]),
-    lunge:   side([137,71],[128,82],[98,106],[132,106],[135,129],[124,104],[124,130],[76,126],[50,129]),
-    plank:   side([140,77],[130,84],[94,100],[130,107],[130,129],[70,113],[46,126]),
-    eight:   side([138,120],[126,121],[92,106],[112,110],[122,129],[78,127],[52,128]),
-    cobra:   side([129,87],[122,100],[96,126],[117,116],[126,129],[70,128],[44,128]),
-    dog:     side([134,116],[126,105],[94,84],[144,117],[163,129],[81,106],[68,129]),
-    mountain:[[100,27],[100,40],[100,78],[115,64],[102,56],[85,64],[98,56],[103,104],[104,130],[97,104],[96,130]],
-    crescent:[[115,31],[108,42],[97,78],[119,22],[129,2],[115,20],[126,0],[101,104],[104,130],[96,104],[96,130]],
-    goddess: [[100,41],[100,54],[100,92],[122,56],[122,34],[78,56],[78,34],[128,100],[130,130],[72,100],[70,130]],
-    star:    [[100,33],[100,46],[100,84],[123,46],[146,46],[77,46],[54,46],[115,107],[130,130],[85,107],[70,130]],
-    triangle:[[148,66],[136,70],[102,86],[136,93],[136,116],[136,47],[136,24],[118,108],[134,130],[84,108],[66,130]],
-    pyramid: [[137,116],[128,108],[104,82],[141,118],[147,129],[124,120],[127,129],[117,106],[130,130],[90,106],[76,130]],
-    lungeUp: side([110,55],[108,68],[104,106],[110,45],[112,22],[130,104],[130,130],[80,127],[54,129]),
-    sideLunge:[[108,72],[108,85],[114,110],[116,106],[120,129],[100,106],[96,129],[136,100],[132,130],[88,119],[62,128]],
-    standF:  [[100,27],[100,40],[100,78],[113,62],[116,85],[87,62],[84,85],[103,104],[104,130],[97,104],[96,130]],
-    squat:   [[100,67],[100,80],[100,116],[124,100],[101,92],[76,100],[99,92],[128,106],[116,130],[72,106],[84,130]]
+    stand:  body({hip:[100,76], chest:[100,44], head:[101,30], armN:T([102,83],-1,0), armF:T([99,83],-1,0), legN:T([101,129],1,0), legF:T([98,129],1,0)}),
+    prayer: body({hip:[100,76], chest:[100,44], head:[101,30], armN:T([111,55],-.4,1), armF:T([110,55],-.4,1), legN:T([101,129],1,0), legF:T([98,129],1,0)}),
+    raised: body({hip:[104,76], chest:[98,45], head:[90,34], bend:-4, armN:T([84,9],1,-.2), armF:T([81,10],1,-.2), legN:T([101,129],1,0), legF:T([98,129],1,0)}),
+    fold:   body({hip:[91,78], chest:[112,101], head:[117,114], bend:-5, armN:T([116,130],-1,-.3), armF:T([111,130],-1,-.3), legN:T([101,129],1,0), legF:T([98,129],1,0)}),
+    lungeBack: body({hip:[98,108], chest:[117,87], head:[128,79], armN:T([123,130],-1,0), armF:T([119,130],-1,0),
+                     legN:[[78,127],[52,129]], toeN:[-7,3], legF:T([127,129],1,-1), toeF:[8,2.5]}),
+    lungeFwd:  body({hip:[98,108], chest:[117,87], head:[128,79], armN:T([123,130],-1,0), armF:T([119,130],-1,0),
+                     legN:T([127,129],1,-1), toeN:[8,2.5], legF:[[78,127],[52,129]], toeF:[-7,3]}),
+    plank:  body({hip:[101,104], chest:[131,92], head:[144,88], armN:T([133,130],-1,0), armF:T([129,130],-1,0), legN:T([52,125],0,1), toeN:TUCK}),
+    eight:  body({hip:[92,112], chest:[122,121], head:[136,123], bend:4, armN:T([117,130],-.5,-1), armF:T([113,130],-.5,-1), legN:[[74,128],[49,126]], toeN:TUCK}),
+    cobra:  body({hip:[97,126], chest:[119,106], head:[125,92], bend:5, armN:T([123,130],-1,-.2), armF:T([119,130],-1,-.2), legN:[[70,128],[44,129]], toeN:[-8,2]}),
+    dog:    body({hip:[95,83], chest:[120,103], head:[129,115], armN:T([150,130],0,-1), armF:T([146,130],0,-1), legN:T([69,129],1,0), toeN:[8,2.5]}),
+
+    mountain: body({front:1, hip:[100,76], chest:[100,44], head:[100,30], armN:T([101.5,56],1,.6), armF:T([98.5,56],-1,.6), legN:T([105,129],1,0), legF:T([95,129],-1,0)}),
+    crescent: body({front:1, hip:[96,76], chest:[105,45], head:[111,32], bend:4, armN:T([124,9],1,0), armF:T([121,8],-1,-.4), legN:T([103,129],1,0), legF:T([95,129],-1,0)}),
+    goddess:  body({front:1, hip:[100,94], chest:[100,62], head:[100,48], armN:[[127,64],[128,44]], armF:[[73,64],[72,44]], legN:[[125,103],[128,129]], legF:[[75,103],[72,129]]}),
+    star:     body({front:1, hip:[100,79], chest:[100,47], head:[100,33], armN:[[128,49],[147,49]], armF:[[72,49],[53,49]], legN:T([126,129],1,0), legF:T([74,129],-1,0)}),
+    triangle: body({front:1, hip:[98,88], chest:[126,74], head:[141,69], armN:T([134,112],1,0), armF:[[121,47],[120,27]], legN:T([135,129],1,0), legF:T([66,129],-1,0)}),
+    pyramid:  body({hip:[104,83], chest:[125,107], head:[132,119], bend:-4, armN:T([136,130],-1,-.2), armF:T([130,130],-1,-.2), legN:T([130,129],1,0), legF:T([78,129],1,0)}),
+    lungeUp:  body({hip:[103,107], chest:[106,75], head:[109,61], bend:2, armN:T([113,36],1,.2), armF:T([108,36],1,.2),
+                    legN:T([131,129],1,-1), toeN:[8,2.5], legF:[[84,127],[58,129]], toeF:[-7,3]}),
+    sideLunge: body({front:1, hip:[113,112], chest:[110,89], head:[110,75], armN:T([121,129],1,-.2), armF:T([103,129],-1,-.2), legN:[[136,108],[129,129]], legF:T([63,128],0,-1)}),
+    squat:    body({front:1, hip:[100,113], chest:[100,82], head:[100,68], armN:T([101.5,95],1,.3), armF:T([98.5,95],-1,.3), legN:[[127,106],[115,129]], legF:[[73,106],[85,129]]})
   };
+  P.standF = body({front:1, hip:[100,76], chest:[100,44], head:[100,30], armN:T([112,83],1,0), armF:T([88,83],-1,0), legN:T([105,129],1,0), legF:T([95,129],-1,0)});
 
   /* ---------- The two sequences ---------- */
+  function swapLegs(q){
+    var m = {}; for(var k in q) m[k] = q[k];
+    ["k","a","t"].forEach(function(n){ m[n+"N"] = q[n+"F"]; m[n+"F"] = q[n+"N"]; });
+    return m;
+  }
   function sunSide(side){
     var other = side === "right" ? "left" : "right";
     var group = side === "right" ? "Right leg leads" : "Left leg leads";
@@ -394,10 +446,10 @@ document.addEventListener("touchmove", function(e){
       ["Raised Arms","Hasta Uttanasana","inhale","Breathe in. Rise up slowly, sweep your arms overhead and lean gently back."],
       ["Prayer Pose","Pranamasana","exhale","Breathe out. Return to standing with your palms together at your chest."]
     ];
-    var keys = ["prayer","raised","fold","lunge","plank","eight","cobra","dog","lunge","fold","raised","prayer"];
+    var keys = ["prayer","raised","fold","lungeBack","plank","eight","cobra","dog","lungeFwd","fold","raised","prayer"];
     return s.map(function(a,i){
       return {n:i+1, name:a[0], sk:a[1], breath:a[2], cue:a[3], group:group,
-              pose: side === "left" ? swapLegs(P[keys[i]]) : P[keys[i]],
+              pose: side === "left" && keys[i].indexOf("lunge") === 0 ? swapLegs(P[keys[i]]) : P[keys[i]],
               announce:(i===0 && side==="left") ? "Second half. This time your left leg leads." : ""};
     });
   }
@@ -424,7 +476,7 @@ document.addEventListener("touchmove", function(e){
   [P.mountain, P.crescent, P.goddess, P.star, P.triangle, P.pyramid, P.lungeUp, P.sideLunge, P.squat,
    mirror(P.sideLunge), mirror(P.lungeUp), mirror(P.pyramid), mirror(P.triangle), P.star, P.goddess, mc, P.mountain
   ].forEach(function(q,i){ moonSteps[i].pose = q; });
-  moonSteps[1].from = mc; moonSteps[15].from = P.crescent;
+  moonSteps[1].sway = mc; moonSteps[15].sway = P.crescent;
 
   var FLOWS = {
     sun:  {title:"Sun Salutation",  sub:"Surya Namaskar",  steps:sunSide("right").concat(sunSide("left")), pace:"steady",
@@ -435,39 +487,199 @@ document.addEventListener("touchmove", function(e){
   function linkFrom(steps, first){ steps.forEach(function(s,i){ if(!s.from) s.from = i ? steps[i-1].pose : first; }); }
   linkFrom(FLOWS.sun.steps, P.stand); linkFrom(FLOWS.moon.steps, P.standF);
 
-  /* ---------- Animated figure: loops from the previous pose into the current one ---------- */
-  var NS = "http://www.w3.org/2000/svg", LIMBS = [[1,5,6],[2,9,10],[1,2],[2,7,8],[1,3,4]];
-  var figEls = null, figRaf = 0, figKey = "";
+  /* ---------- Animated figure: moves from the previous pose into the current one, then breathes ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var figEls = null, figRaf = 0, figKey = "", figLast = null;
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function mk(tag, cls){ var e = document.createElementNS(NS, tag); e.setAttribute("class", cls); $("fig").appendChild(e); return e; }
+  function mk(tag, cls, parent){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute("class", cls); (parent || $("fig")).appendChild(e); return e; }
+  function setA(e, o){ for(var k in o) e.setAttribute(k, o[k]); return e; }
+  function f(p){ return p[0].toFixed(1) + " " + p[1].toFixed(1); }
+  /* Rounded, tapered segment between two circles. */
+  function cap(a, ra, b, rb){
+    var v = sub(b, a), d = len(v);
+    if(d < Math.abs(ra - rb) + .1){ var c = ra > rb ? a : b, r = Math.max(ra, rb);
+      return "M" + f([c[0]-r, c[1]]) + "a" + r + " " + r + " 0 1 1 " + 2*r + " 0a" + r + " " + r + " 0 1 1 " + -2*r + " 0Z"; }
+    var u = unit(v), n = [-u[1], u[0]], s = (ra - rb) / d, co = Math.sqrt(1 - s*s);
+    var p = add(mul(u, s), mul(n, co)), m = sub(mul(u, s), mul(n, co));
+    return "M" + f(add(a, mul(p, ra))) + "A" + ra + " " + ra + " 0 " + (s > 0 ? 1 : 0) + " 1 " + f(add(a, mul(m, ra))) +
+           "L" + f(add(b, mul(m, rb))) + "A" + rb + " " + rb + " 0 " + (s < 0 ? 1 : 0) + " 1 " + f(add(b, mul(p, rb))) + "Z";
+  }
+  function part(cls){ var g = mk("g", cls); return {g:g, o:mk("path","edge",g), f:mk("path","fill",g)}; }
+  function shape(p, d){ p.o.setAttribute("d", d); p.f.setAttribute("d", d); }
+
   function buildFig(){
-    var mat = mk("rect","mat"); mat.setAttribute("x",18); mat.setAttribute("y",133); mat.setAttribute("width",164); mat.setAttribute("height",6); mat.setAttribute("rx",3);
-    figEls = {o:[], f:[]};
-    LIMBS.forEach(function(){ figEls.o.push(mk("polyline","fo")); });
-    figEls.ho = mk("circle","fo"); figEls.ho.setAttribute("r",11.5);
-    LIMBS.forEach(function(l,k){ figEls.f.push(mk("polyline", k < 2 ? "ff" : "fn")); });
-    figEls.hf = mk("circle","fn"); figEls.hf.setAttribute("r",9);
-  }
-  function drawFig(q){
-    LIMBS.forEach(function(l,k){
-      var pts = l.map(function(j){ return q[j][0].toFixed(1) + "," + q[j][1].toFixed(1); }).join(" ");
-      figEls.o[k].setAttribute("points", pts); figEls.f[k].setAttribute("points", pts);
+    figEls = {};
+    figEls.shadow = setA(mk("ellipse","shadow"), {cy:FLOOR + 2, ry:3});
+    setA(mk("rect","mat"), {x:14, y:FLOOR, width:172, height:5, rx:2.5});
+    ["F","N"].forEach(function(s){
+      figEls["arm"+s] = part("skin " + s); figEls["hand"+s] = part("skin " + s);
+      figEls["leg"+s] = part("pants " + s); figEls["foot"+s] = part("skin " + s);
     });
-    [figEls.ho, figEls.hf].forEach(function(c){ c.setAttribute("cx", q[0][0].toFixed(1)); c.setAttribute("cy", q[0][1].toFixed(1)); });
+    figEls.neck = part("skin N"); figEls.torso = part("top"); figEls.hips = part("pants N hips");
+    var h = figEls.head = mk("g","head");
+    var side = figEls.headSide = mk("g", "", h);
+    setA(mk("circle","hairfill",side), {cx:-7.6, cy:-4.6, r:3.8});
+    setA(mk("path","face",side), {d:"M0-8.4C5-8.4 7.6-5 7.6-1.6L9.6 1.6Q9.8 2.6 7.8 2.8Q8 7.6 2.4 8.4C-4 9-8 4.6-8 0C-8-5-4.6-8.4 0-8.4Z"});
+    setA(mk("path","hairfill",side), {d:"M6.8-5C4-10.4-5-10.6-7.8-5C-9.6-1-8.6 3.6-5.4 6C-5 2-4 0-1.6-.6C-2-3.4 2-5.6 6.8-5Z"});
+    setA(mk("path","line",side), {d:"M3.4-.6q1.5 1.2 3 0M4.6 4.6q1.2.5 2.2-.2"});
+    var fr = figEls.headFront = mk("g", "", h);
+    setA(mk("circle","hairfill",fr), {cx:0, cy:-9.6, r:3.8});
+    setA(mk("ellipse","face",fr), {rx:7.6, ry:8.6});
+    setA(mk("path","hairfill",fr), {d:"M-8 1C-10-7-4-10 0-10C5-10 10-7 8 1C7-3 5-4.6 3-5.4C0-2.6-4-2.4-6.4-2.6C-7-1.4-7.6-.4-8 1Z"});
+    setA(mk("path","line",fr), {d:"M-4.6.4q1.5 1.3 3 0M1.6.4q1.5 1.3 3 0M-2 4.6q2 1.4 4 0"});
   }
-  function ease(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
-  function animFig(from, to){
+
+  function torsoPath(q, breath){
+    var a = q.hip, b = q.chest, t = unit(sub(b, a)), n = [-t[1], t[0]];
+    var c = add(mixP(a, b, .5), mul(n, q.bend * q.dir));
+    var fr = q.front, W = [[0, mix(6.4,8.2,fr)], [.3, mix(5,6.2,fr)], [.68, mix(7,8.8,fr) * (1 + .09*breath)], [.9, mix(6.4,11,fr)], [1.04, mix(3.6,6,fr)]];
+    function at(u){ var v = 1 - u; return [v*v*a[0] + 2*v*u*c[0] + u*u*b[0], v*v*a[1] + 2*v*u*c[1] + u*u*b[1]]; }
+    var L = [], R = [];
+    W.forEach(function(w){
+      var p = at(w[0]), g = unit(sub(at(w[0] + .02), at(w[0] - .02))), m = [-g[1], g[0]];
+      L.push(add(p, mul(m, w[1]))); R.push(sub(p, mul(m, w[1])));
+    });
+    var pts = L.concat(R.reverse()), k = pts.length, d = "M" + f(pts[0]);
+    for(var i = 0; i < k; i++){
+      var p0 = pts[(i+k-1)%k], p1 = pts[i], p2 = pts[(i+1)%k], p3 = pts[(i+2)%k];
+      d += "C" + f(add(p1, mul(sub(p2,p0), 1/6))) + " " + f(sub(p2, mul(sub(p3,p1), 1/6))) + " " + f(p2);
+    }
+    return d + "Z";
+  }
+
+  var figOrder = "";
+  function drawFig(q, breath){
+    breath = breath || 0;
+    var k = sockets(q), lift = mul(unit(sub(q.chest, q.hip)), breath * .7);
+    var front = q.front > .5;
+    $("fig").classList.toggle("front", front);
+    ["N","F"].forEach(function(s){
+      var sh = add(k["s"+s], lift), e = add(q["e"+s], mul(lift, .6)), w = q["w"+s];
+      var mid = mixP(sh, e, .45), fm = mixP(e, w, .28);
+      shape(figEls["arm"+s], cap(sh, 4.1, mid, 3.6) + cap(mid, 3.6, e, 2.7) + cap(e, 2.7, fm, 3) + cap(fm, 3, w, 1.8));
+      var dir = unit(sub(w, e));
+      if(w[1] > 126 && !front) dir = [q.dir, 0];
+      else if(w[1] > 126) dir = [s === "N" ? .5 : -.5, .3];
+      shape(figEls["hand"+s], cap(w, 1.9, add(w, mul(dir, 2.8)), 2.5) + cap(add(w, mul(dir, 2.8)), 2.5, add(w, mul(dir, 5.6)), 1.2));
+      var hp = k["h"+s], kn = q["k"+s], an = q["a"+s];
+      var th = mixP(hp, kn, .35), calf = mixP(kn, an, .3);
+      shape(figEls["leg"+s], cap(hp, 6.2, th, 5.9) + cap(th, 5.9, kn, 3.8) + cap(kn, 3.8, calf, 4.3) + cap(calf, 4.3, an, 2.3));
+      shape(figEls["foot"+s], cap(an, 2.4, q["t"+s], 1.6));
+    });
+    shape(figEls.torso, torsoPath(q, breath));
+    var t = unit(sub(q.chest, q.hip));
+    shape(figEls.hips, cap(q.hip, mix(6.5,8.4,q.front), add(q.hip, mul(t, 6)), mix(5.3,6.8,q.front)));
+    var up = unit(sub(q.head, q.chest)), head = add(q.head, lift);
+    shape(figEls.neck, cap(add(q.chest, lift), 3.4, head, 3));
+    var deg = Math.atan2(up[0], -up[1]) * 180 / Math.PI;
+    if(q.front > .5) deg = Math.max(-35, Math.min(35, deg));
+    figEls.head.setAttribute("transform", "translate(" + f(head) + ") rotate(" + deg.toFixed(1) + ")");
+    figEls.headSide.setAttribute("transform", "scale(" + q.dir + " 1)");
+    figEls.headSide.style.display = front ? "none" : "";
+    figEls.headFront.style.display = front ? "" : "none";
+    var xs = [q.hip[0], q.chest[0], q.aN[0], q.aF[0], q.wN[1] > 120 ? q.wN[0] : q.hip[0], q.wF[1] > 120 ? q.wF[0] : q.hip[0]];
+    var lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+    setA(figEls.shadow, {cx:((lo+hi)/2).toFixed(1), rx:((hi-lo)/2 + 12).toFixed(1)});
+    /* Paint order: facing you, the arms sit in front of the body; side on, the far limbs sit behind. */
+    var overhead = front && q.wN[1] < q.head[1] && q.wF[1] < q.head[1];
+    var order = !front ? (q.wN[1] < q.head[1] - 4 ? "armF handF legF footF torso legN footN hips armN handN neck head" : "armF handF legF footF neck torso legN footN hips head armN handN")
+      : overhead ? "footF legF footN legN armF handF armN handN neck torso hips head"
+      : "footF legF footN legN neck torso hips head armF handF armN handN";
+    if(order !== figOrder){ figOrder = order; order.split(" ").forEach(function(n){ $("fig").appendChild(figEls[n].g || figEls[n]); }); }
+  }
+
+  function ease(t){ t = clamp(t); return t*t*t*(t*(t*6 - 15) + 10); }
+  /* Swing a limb segment round its joint instead of sliding its end in a straight line. */
+  function swing(a, b, t, prefer){
+    var x = Math.atan2(a[1], a[0]), d = Math.atan2(b[1], b[0]) - x;
+    while(d > Math.PI) d -= 2*Math.PI;
+    while(d < -Math.PI) d += 2*Math.PI;
+    if(Math.abs(d) > 2.6 && Math.cos(x + d/2) * prefer < 0) d -= (d > 0 ? 2 : -2) * Math.PI;
+    var r = mix(len(a), len(b), t), an = x + d*t;
+    return [Math.cos(an) * r, Math.sin(an) * r];
+  }
+  /* A real arm: the shoulder swings forward and up (never up through the back),
+     and the elbow only folds one way, up to 150 degrees. Angles are in radians. */
+  var TURN = 2*Math.PI, MAXBEND = 150*Math.PI/180;
+  function ang(v){ return Math.atan2(v[1], v[0]); }
+  function wrap(x, lo){ while(x < lo) x += TURN; while(x >= lo + TURN) x -= TURN; return x; }
+  function pol(an, r){ return [Math.cos(an)*r, Math.sin(an)*r]; }
+  function armAngles(q, s){
+    var S = sockets(q)["s"+s], u = sub(q["e"+s], S), v = sub(q["w"+s], q["e"+s]), down = ang(sub(q.hip, q.chest));
+    return {lift:wrap((down - ang(u)) * q.dir, -100*Math.PI/180), bend:wrap((ang(u) - ang(v)) * q.dir, -Math.PI/2), u:len(u), v:len(v)};
+  }
+  function sideArm(q, S, A, B, t, least){
+    var down = ang(sub(q.hip, q.chest)), lift = mix(A.lift, B.lift, t), bend = Math.max(least, Math.min(MAXBEND, mix(A.bend, B.bend, t)));
+    var up = down - lift*q.dir, e = add(S, pol(up, mix(A.u, B.u, t)));
+    return [e, add(e, pol(up - bend*q.dir, mix(A.v, B.v, t)))];
+  }
+  /* Reach for a point, folding the elbow the natural way. */
+  function reach(S, goal, dir){
+    var r = joint(S, goal, UPPER, FORE, [1,0]), u = sub(r[0], S), v = sub(r[1], r[0]);
+    if((u[0]*v[1] - u[1]*v[0]) * dir > 0) r = joint(S, goal, UPPER, FORE, [-1,0]);
+    u = sub(r[0], S); v = sub(r[1], r[0]);
+    if((u[0]*v[1] - u[1]*v[0]) * dir > 0) r = joint(S, goal, UPPER, FORE, [0,-1]);
+    return r;
+  }
+  function between(a, b, t){
+    var body = ease(t), arms = ease((t - .08) / .92), head = ease((t - .12) / .88);
+    var q = {front:mix(a.front, b.front, body), bend:mix(a.bend, b.bend, body), dir:(body < .5 ? a : b).dir};
+    q.hip = mixP(a.hip, b.hip, body);
+    q.chest = add(q.hip, swing(sub(a.chest, a.hip), sub(b.chest, b.hip), body, q.dir));
+    q.head = add(q.chest, swing(sub(a.head, a.chest), sub(b.head, b.chest), head, q.dir));
+    var A = sockets(a), B = sockets(b), C = sockets(q);
+    ["N","F"].forEach(function(s){
+      var out = q.front > .5 ? (s === "N" ? 1 : -1) : q.dir;
+      var e = add(C["s"+s], swing(sub(a["e"+s], A["s"+s]), sub(b["e"+s], B["s"+s]), arms, out));
+      var w = add(e, swing(sub(a["w"+s], a["e"+s]), sub(b["w"+s], b["e"+s]), arms, out));
+      var sideView = a.front < .5 || b.front < .5;
+      if(sideView){ var arm = sideArm(q, C["s"+s], armAngles(a, s), armAngles(b, s), arms, -Math.PI*clamp(q.front*2 - 1)); e = arm[0]; w = arm[1]; }
+      var kn = add(C["h"+s], swing(sub(a["k"+s], A["h"+s]), sub(b["k"+s], B["h"+s]), body, q.dir));
+      var an = add(kn, swing(sub(a["a"+s], a["k"+s]), sub(b["a"+s], b["k"+s]), body, q.dir));
+      /* Hands and feet on the mat stay planted; a foot that travels along the mat steps, lifting a little. */
+      var wa = a["w"+s], wb = b["w"+s], aa = a["a"+s], ab = b["a"+s], r;
+      if(wa[1] > 126 && wb[1] > 126){
+        var goal = mixP(wa, wb, body); if(len(sub(wb, wa)) > 8) goal[1] -= 5 * Math.sin(Math.PI * body);
+        r = sideView && q.front < .5 ? reach(C["s"+s], goal, q.dir) : joint(C["s"+s], goal, UPPER, FORE, sub(e, C["s"+s])); e = r[0]; w = r[1];
+      } else if(sideView && q.front < .5 && w[1] > 130){
+        r = reach(C["s"+s], [w[0], 130], q.dir); e = r[0]; w = r[1];
+      }
+      if(aa[1] > 122 && ab[1] > 122){
+        var step = mixP(aa, ab, body), far = len(sub(ab, aa));
+        if(far > 10) step[1] -= Math.min(12, far * .22) * Math.sin(Math.PI * body);
+        r = joint(C["h"+s], step, THIGH, SHIN, sub(kn, C["h"+s])); kn = r[0]; an = r[1];
+      }
+      q["e"+s] = e; q["w"+s] = w; q["k"+s] = kn; q["a"+s] = an;
+      q["t"+s] = add(an, swing(sub(a["t"+s], a["a"+s]), sub(b["t"+s], b["a"+s]), body, q.dir));
+    });
+    /* Nothing may sink through the mat. */
+    var low = Math.max(q.kN[1], q.kF[1], q.aN[1], q.aF[1], q.wN[1], q.wF[1], q.hip[1] + 4) - 130;
+    if(low > 0) ["hip","chest","head","eN","wN","eF","wF","kN","aN","tN","kF","aF","tF"].forEach(function(n){ q[n] = [q[n][0], q[n][1] - low]; });
+    return q;
+  }
+
+  /* breath: "inhale" fills the chest during the move, "exhale" empties it.
+     sway: a second pose to lean to and from (the crescent's right and left). */
+  function animFig(from, to, breath, sway){
     cancelAnimationFrame(figRaf);
-    if(calm || from === to){ drawFig(to); return; }
-    var t0 = performance.now();
+    figLast = [from, to, breath, sway];
+    if(calm){ drawFig(to, 0); return; }
+    var move = from === to ? 0 : 2400, t0 = performance.now();
+    var start = breath === "exhale" ? 1 : 0, end = breath === "inhale" ? 1 : breath === "exhale" ? 0 : .5;
     (function tick(now){
-      var e = (now - t0) % 5400, t;
-      if(e < 1600) t = ease(e / 1600); else if(e < 4200) t = 1; else if(e < 4900) t = 1 - ease((e - 4200) / 700); else t = 0;
-      drawFig(from.map(function(p,i){ return [p[0] + (to[i][0] - p[0]) * t, p[1] + (to[i][1] - p[1]) * t]; }));
+      var e = Math.max(0, now - t0);
+      if(e < move){ var t = e / move; drawFig(between(from, to, t), mix(start, end, ease(t))); }
+      else {
+        var h = (e - move) / 1000, b = .5 + (end - .5) * Math.cos(h * 2 * Math.PI / 5.5);
+        if(end === .5) b = .5 - .5 * Math.sin(h * 2 * Math.PI / 5.5);
+        var pose = sway ? between(to, sway, .5 - .5 * Math.cos(h * 2 * Math.PI / 7)) : to;
+        drawFig(pose, b);
+      }
       figRaf = requestAnimationFrame(tick);
     })(t0);
   }
   buildFig();
+  $("fig").addEventListener("click", function(){ if(figLast) animFig.apply(null, figLast); });
 
   var PACE = {slow:8000, steady:5000, brisk:2000};
   var BREATH = {inhale:"Inhale", exhale:"Exhale", hold:"Hold", rest:"Ready"};
@@ -515,7 +727,16 @@ document.addEventListener("touchmove", function(e){
     while(days[dkey(d)]){ n++; d.setDate(d.getDate() - 1); }
     return n;
   }
+  /* The home line counts a day if either salutation was done. */
+  function renderStreak(){
+    var all = {}, k;
+    for(k in log.sun) all[k] = true;
+    for(k in log.moon) all[k] = true;
+    var n = streak(all);
+    $("streak-tx").textContent = n ? n + "-day streak" : "Practice calendar";
+  }
   function renderCal(){
+    renderStreak();
     var host = $("cal-grid"), now = new Date(), todayKey = dkey(now), days = log[calFlow];
     $("cal").dataset.cal = calFlow;
     $("cal-sun").setAttribute("aria-pressed", String(calFlow === "sun"));
@@ -720,7 +941,7 @@ document.addEventListener("touchmove", function(e){
     var key = flowKey + ":" + (done ? "done" : idx);
     if(key !== figKey){
       figKey = key;
-      if(done){ var last = flow.steps[total - 1].pose; animFig(last, last); } else animFig(s.from, s.pose);
+      if(done){ var last = flow.steps[total - 1].pose; animFig(last, last, "hold"); } else animFig(s.from, s.pose, s.breath, s.sway);
     }
     var orb = $("orb");
     if(done){
@@ -858,6 +1079,10 @@ document.addEventListener("touchmove", function(e){
     $("pace-" + p).addEventListener("click", function(){
       pace = p; if(flowKey) save("ss-pace-" + flowKey, p); render();
     });
+  });
+  $("streak").addEventListener("click", function(){
+    var show = $("cal").hidden; $("cal").hidden = !show;
+    this.setAttribute("aria-expanded", String(show));
   });
   $("cal-sun").addEventListener("click", function(){ calFlow = "sun"; renderCal(); });
   $("cal-moon").addEventListener("click", function(){ calFlow = "moon"; renderCal(); });
